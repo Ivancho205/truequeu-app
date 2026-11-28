@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "788506060461",
+    "project_id": "truequeu-app",
+    "storage_bucket": "truequeu-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:788506060461:android:fc7bfe21c45ee1a2e0c824",
+        "android_client_info": {
+          "package_name": "com.example.mi_primeraappmovil_1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCxj5T_xg7eOmTl8MRvyCG_F4xtMX9jgc8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
