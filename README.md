@@ -1,40 +1,98 @@
-# mi_primeraappmovil_1
+TruequeU  Préstamo Colaborativo de Batas (I.U. Pascual Bravo)
 
-# Propuesta del Proyecto: TruequeU
+TruequeU es una aplicación móvil desarrollada en Flutter y Dart dirigida a estudiantes de carreras tecnológicas e ingenierías de la Institución Universitaria Pascual Bravo para resolver de forma ágil la falta imprevista de bata de laboratorio mediante préstamos o alquileres entre compañeros dentro del campus.
 
-Mi app se llama TruequeU. Está dirigida a estudiantes de tecnologías e ingenierías de la Institución Universitaria Pascual Bravo, quienes necesitan conseguir una bata de laboratorio limpia y de su talla de forma rápida para una práctica puntual. La app le ayudará a solucionar la falta imprevista de bata mediante un catálogo de préstamos entre compañeros dentro del campus, estados de disponibilidad y solicitudes instantáneas.
+1. Propuesta del Proyecto
 
-### 1. Nombre de la app
-**TruequeU** *(Préstamo exprés de batas en la I.U. Pascual Bravo)*
+Nombre de la app: TruequeU (Préstamo exprés de batas en la I.U. Pascual Bravo).
 
-### 2. Usuario
-**Estudiantes de carreras tecnológicas e ingenierías** de la Institución Universitaria Pascual Bravo que asisten a clases de laboratorio y olvidaron su bata, no cuentan con una propia o prefieren no usar las batas de la institución por estar desgastadas o en mal estado.
+Usuario objetivo: Estudiantes de tecnologías e ingenierías de la I.U. Pascual Bravo que asisten a prácticas de laboratorio y olvidaron su bata, no tienen una propia o prefieren evitar prendas institucionales deterioradas o desgastadas.
 
-# 3. Problema
-Muchos estudiantes se ven en apuros antes de ingresar a sus laboratorios en la I.U. Pascual Bravo porque olvidaron llevar su bata de laboratorio. Las batas disponibles o prestadas en la universidad suelen estar desgastadas, deterioradas o manchadas. Al mismo tiempo, otros estudiantes en el campus llevan su bata limpia en el morral y no la están utilizando en ese horario.
+Problema: Antes de entrar a laboratorio es común olvidar la bata, mientras las opciones de respaldo pueden estar gastadas o manchadas; al mismo tiempo, otros estudiantes en el campus llevan su bata limpia en el morral sin usarla en ese bloque horario.
 
-# 4. Solución
-**TruequeU** conecta a los estudiantes dentro de la Pascual Bravo para prestar o alquilar batas de laboratorio limpias y en buen estado. Permite solicitar una bata de la talla adecuada en cuestión de minutos y gestionar la entrega y devolución directamente entre compañeros en los bloques del campus.
+Solución: Conecta a estudiantes dentro del campus para ofrecer o solicitar batas limpias y en buen estado, coordinando entrega y devolución de manera rápida entre compañeros en bloques como el Bloque 4.
+
+2. Funcionalidades Implementadas y Flujo Actual
+
+Autenticación con Firebase Auth: Inicio de sesión, creación de cuenta y cierre de sesión con control reactivo del estado de usuario.
+
+Publicar o solicitar batas: Registro desde HomeScreen con las acciones Ofrecer Bata y Solicitar Bata, capturando talla (S, M, L, XL), ubicación/bloque y correo institucional (@pascualbravo.edu.co).
+
+Validación y control de duplicados: Validación de campos obligatorios, formato de correo institucional (@pascualbravo.edu.co) y verificación en BataService para evitar registros duplicados activos del mismo tipo y talla para un mismo correo.
+
+Checklist de confirmación: Casilla de verificación (Checkbox) obligatoria para confirmar los datos de la bata y el bloque antes de enviar el registro.
+
+Persistencia en Cloud Firestore: Lectura y almacenamiento de registros en la colección batas ordenada cronológicamente.
+
+Recorrido de uso
+
+Acceso: El estudiante inicia sesión o se registra en la aplicación.
+
+Registro o búsqueda: Completa los datos de talla, bloque y correo institucional (@pascualbravo.edu.co), o revisa el listado de batas publicadas.
+
+Checklist y envío: Marca la casilla de verificación (Checkbox) para confirmar los datos y presiona Ofrecer Bata o Solicitar Bata.
+
+Seguimiento en listado: Visualiza la oferta o solicitud registrada con su estado y datos principales en la pantalla principal.
+
+3. Modelo de Datos y Arquitectura
+
+Estructura del proyecto (mi_primeraappmovil_1)
+
+lib
+
+ models/       # Modelos de datos (Bata)
+ 
+ screens/      # Vistas principales (LoginScreen, HomeScreen)
+ 
+ services/     # Lógica de negocio y acceso a datos (BataService)
+ 
+ main.dart     # Inicialización de Firebase y enrutamiento por sesión
 
 
-# 5. Funciones iniciales
-1. **Publicar una bata:** El estudiante prestador registra su bata indicando la talla (S, M, L, XL), el estado de la prenda y su ubicación o bloque actual.
-2. **Buscar y solicitar préstamo:** El estudiante que necesita la bata explora las opciones disponibles en el campus por talla y realiza la solicitud inmediata.
-3. **Confirmar entrega y devolución:** Ambos usuarios confirman cuando la bata se entrega al inicio de la clase y cuando se devuelve al finalizar.
+
+Datos gestionados actualmente (Bata)
+
+Talla: Talla de la bata (S, M, L, XL).
+
+Ubicación / bloque: Punto de referencia dentro del campus (por ejemplo, Bloque 4).
+
+Correo institucional: Correo del estudiante (@pascualbravo.edu.co).
+
+Tipo de operación: Ofrecer o Solicitar, reflejado visualmente en el listado.
+
+4. Compilación y Generación de APK
+
+Instalar dependencias:
+
+flutter pub get
 
 
-# 6. Recorrido principal
-1. **Paso 1 (Inicio):** El estudiante abre la app e ingresa a la pantalla principal.
-2. **Paso 2 (Búsqueda):** Revisa las batas de laboratorio disponibles en el campus filtradas por talla y ubicación (ej. *Bloque 4*).
-3. **Paso 3 (Solicitud):** Selecciona una bata de su talla y presiona *"Solicitar bata"*.
-4. **Paso 4 (Encuentro y Firma):** Se coordina el punto de encuentro en el campus y el estudiante firma en la pantalla para confirmar que recibe la bata limpia.
-5. **Paso 5 (Devolución):** Al terminar la práctica de laboratorio, entrega la bata de regreso y ambos marcan el préstamo como *"Finalizado"*.
 
-# 7. Datos
-La app necesita almacenar localmente o en base de datos la siguiente información:
-* **Usuario:** Nombre, correo institucional, carrera (Tecnología/Ingeniería) y valoración de reputación.
-* **Bata:** Talla (S, M, L, XL), estado (Excelente, Bueno), tarifa de préstamo (o si es gratuito), ubicación/bloque y disponibilidad (`disponible`, `prestada`).
-* **Préstamo:** ID del prestador, ID del solicitante, hora de inicio, hora de devolución estimada y estado (`pendiente`, `activo`, `finalizado`).
+Ejecutar en modo desarrollo:
 
-# 8. Canvas / Elemento visual o gesto de dibujo
-* **Firma digital de conformidad:** Al momento de recibir la bata, la app desplegará un lienzo táctil desarrollado con el widget **Canvas (`CustomPaint`) de Flutter**. El estudiante realizará su firma a mano alzada con el dedo sobre la pantalla para constatar que recibe la bata limpia y en óptimas condiciones para su laboratorio.
+flutter run
+
+
+
+Generar APK de Android en modo release:
+
+flutter build apk --release
+
+
+
+El archivo generado queda disponible en:
+build/app/outputs/flutter-apk/app-release.apk
+
+5. Futuras Mejoras
+
+Para llevar TruequeU a una operación completa y fluida en el día a día del campus, se contemplan las siguientes mejoras:
+
+Gestión completa de préstamo y entidades adicionales: Integrar perfil extendido de usuario (nombre, programa académico y reputación), tarifas o modalidad gratuita por prenda y seguimiento formal del préstamo (prestador, solicitante, hora de inicio, hora estimada de devolución y estados Pendiente, Activo, Finalizado).
+
+Alertas y confirmaciones visuales: Notificaciones claras al publicar una bata o enviar una solicitud, y avisos de confirmación al coordinar el intercambio.
+
+Fotografía de la bata: Permitir adjuntar fotos de la prenda para verificar su estado físico y limpieza antes de aceptar el préstamo.
+
+Gestión de ciclo de vida y eliminación: Poder eliminar una oferta o solicitud propia y retirar o actualizar automáticamente una bata del catálogo activo una vez sea prestada o finalice la devolución.
+
+Filtros y flujo de devolución: Filtrar por talla y bloque en el campus y registrar el cierre formal del préstamo al devolver la bata.
