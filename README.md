@@ -1,3 +1,6 @@
+Datos prueba los pongo uso esta mala practica hasta ahora cuando lo califique lo quito para hacerlo mas facil
+email: daniel099@pascualbravo.edu.co
+password: barti321
 TruequeU  Préstamo Colaborativo de Batas (I.U. Pascual Bravo)
 
 TruequeU es una aplicación móvil desarrollada en Flutter y Dart dirigida a estudiantes de carreras tecnológicas e ingenierías de la Institución Universitaria Pascual Bravo para resolver de forma ágil la falta imprevista de bata de laboratorio mediante préstamos o alquileres entre compañeros dentro del campus.
